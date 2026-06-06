@@ -14,7 +14,15 @@ import { processFileArguments } from "./cli/file-processor.ts";
 import { buildInitialMessage } from "./cli/initial-message.ts";
 import { listModels } from "./cli/list-models.ts";
 import { selectSession } from "./cli/session-picker.ts";
-import { ENV_SESSION_DIR, expandTildePath, getAgentDir, getPackageDir, VERSION } from "./config.ts";
+import {
+	APP_NAME,
+	CONFIG_DIR_NAME,
+	ENV_SESSION_DIR,
+	expandTildePath,
+	getAgentDir,
+	getPackageDir,
+	VERSION,
+} from "./config.ts";
 import { type CreateAgentSessionRuntimeFactory, createAgentSessionRuntime } from "./core/agent-session-runtime.ts";
 import {
 	type AgentSessionRuntimeDiagnostic,
@@ -493,7 +501,7 @@ async function promptForProjectTrust(
 ): Promise<ProjectTrustPromptResult | undefined> {
 	return showStartupSelector(
 		settingsManager,
-		`Trust project folder?\n${cwd}\n\nThis allows pi to read project instructions (AGENTS.md/CLAUDE.md), load .pi settings and resources, install missing project packages, and execute project extensions.`,
+		`Trust project folder?\n${cwd}\n\nThis allows ${APP_NAME} to read project instructions (AGENTS.md/CLAUDE.md), load ${CONFIG_DIR_NAME} settings and resources, install missing project packages, and execute project extensions.`,
 		[
 			{ label: "Trust", value: { trusted: true, remember: true } },
 			{ label: "Trust (this session only)", value: { trusted: true, remember: false } },
@@ -816,7 +824,7 @@ export async function main(args: string[], options?: MainOptions) {
 
 	const startupBenchmark = isTruthyEnvFlag(process.env.PI_STARTUP_BENCHMARK);
 	if (startupBenchmark && appMode !== "interactive") {
-		console.error(chalk.red("Error: PI_STARTUP_BENCHMARK only supports interactive mode"));
+		console.error(chalk.red(`Error: PI_STARTUP_BENCHMARK only supports ${APP_NAME} interactive mode`));
 		process.exit(1);
 	}
 
