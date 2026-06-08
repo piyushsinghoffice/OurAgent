@@ -64,7 +64,8 @@ if (-not (Test-Path -LiteralPath $tsxBin)) {
 }
 
 $cliPath = Join-Path $scriptDir "packages/coding-agent/src/cli.ts"
-& $tsxBin $cliPath @forwardArgs
+$tsconfigPath = Join-Path $scriptDir "tsconfig.json"
+& $tsxBin --tsconfig $tsconfigPath $cliPath @forwardArgs
 $exitCode = $LASTEXITCODE
 if ($exitCode -ne 0) {
 	exit $exitCode
